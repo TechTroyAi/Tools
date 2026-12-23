@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools — Your Personal Launchpad</title>
+  <meta name="description" content="A one-click home for every tool and project. Search, filter, and open anything instantly.">
+  <meta name="theme-color" content="#0a0c14">
+  <meta property="og:title" content="Tools — Your Personal Launchpad">
+  <meta property="og:description" content="Every project and tool in one place, one click away.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0c14'/%3E%3Crect x='12' y='12' width='18' height='18' rx='5' fill='%237c6cff'/%3E%3Crect x='34' y='12' width='18' height='18' rx='5' fill='%2322d3ee'/%3E%3Crect x='12' y='34' width='18' height='18' rx='5' fill='%2322d3ee' opacity='.65'/%3E%3Crect x='34' y='34' width='18' height='18' rx='5' fill='%237c6cff' opacity='.65'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tools-hub-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CollectionPage","name":"Tools — Your Personal Launchpad","description":"A one-click home for every tool and project."}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tools</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Tools Hub home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="11" height="11" rx="3.5" fill="currentColor"/><rect x="18" y="3" width="11" height="11" rx="3.5" fill="currentColor" opacity=".55"/><rect x="3" y="18" width="11" height="11" rx="3.5" fill="currentColor" opacity=".55"/><rect x="18" y="18" width="11" height="11" rx="3.5" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-name">Tools</span>
+        <span class="brand-tag">HUB</span>
+      </a>
+      <div class="header-actions">
+        <span class="count-pill" id="total-count" aria-label="Total tools">— tools</span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn btn-primary btn-sm" id="open-add" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add tool</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL LAUNCHPAD</p>
+      <h1 id="hero-title">Everything you build,<br><span class="gradient-text">one click away.</span></h1>
+      <p class="hero-sub">Find any of your tools, projects, or utilities in seconds — and open them instantly, no setup required.</p>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="search">Search tools</label>
+        <input id="search" class="search-input" type="search" placeholder="Search tools, tags, or categories…" autocomplete="off" spellcheck="false">
+        <button id="clear-search" class="clear-search" type="button" aria-label="Clear search" hidden>&times;</button>
+        <span class="kbd-group" aria-hidden="true"><kbd>/</kbd><kbd>⌘K</kbd></span>
+      </div>
+      <p class="search-hint">Press <kbd>Enter</kbd> to open the first match</p>
+    </section>
+
+    <section id="shortcuts-section" class="shortcuts" aria-label="Your shortcuts" hidden>
+      <div class="shortcuts-row" id="favorites-row" hidden>
+        <span class="shortcuts-label"><span aria-hidden="true">★</span> Favorites</span>
+        <div class="shortcut-chips" id="favorites-chips"></div>
+      </div>
+      <div class="shortcuts-row" id="recent-row" hidden>
+        <span class="shortcuts-label"><span aria-hidden="true">↺</span> Recent</span>
+        <div class="shortcut-chips" id="recent-chips"></div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filter and sort tools">
+      <div class="chip-scroll" id="category-chips" role="group" aria-label="Filter by category"></div>
+      <div class="controls-bottom">
+        <div class="select-group">
+          <label class="sr-only" for="status-filter">Filter by status</label>
+          <select id="status-filter" class="select">
+            <option value="all">All statuses</option>
+            <option value="hosted">Hosted apps</option>
+            <option value="external">External links</option>
+            <option value="repo">Source / repos</option>
+            <option value="wip">In progress</option>
+          </select>
+          <label class="sr-only" for="sort-by">Sort tools</label>
+          <select id="sort-by" class="select">
+            <option value="featured">Featured first</option>
+            <option value="recent">Recently added</option>
+            <option value="az">Name A → Z</option>
+            <option value="used">Most used</option>
+          </select>
+        </div>
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button class="view-btn is-active" id="view-grid" type="button" aria-label="Grid view" aria-pressed="true" title="Grid view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+          <button class="view-btn" id="view-list" type="button" aria-label="List view" aria-pressed="false" title="List view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="results-heading">
+      <div class="section-head">
+        <h2 id="results-heading">All tools</h2>
+        <span id="result-count" class="result-count"></span>
+      </div>
+      <div id="tool-grid" class="tool-grid" role="list"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h3 id="empty-title">No tools found</h3>
+        <p id="empty-text">Try a different search or clear your filters.</p>
+        <button class="btn btn-secondary" id="reset-filters" type="button">Clear filters</button>
+      </div>
+      <div id="error-state" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">!</div>
+        <h3>Couldn't load the catalog</h3>
+        <p>Make sure <code>data/tools.json</code> exists and valid JSON. If testing locally, serve the folder with <code>python3 -m http.server</code> instead of opening the file directly.</p>
+        <button class="btn btn-secondary" id="retry-load" type="button">Try again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Built for <strong>TechTroyAi</strong> · Hosted on GitHub Pages</span>
+      <span class="footer-links">
+        <a href="./README.md">How to add a tool</a>
+        <a href="https://github.com/TechTroyAi/Tools" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Detail drawer -->
+  <div class="backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-top">
+      <span class="drawer-eyebrow">TOOL DETAILS</span>
+      <button class="icon-btn" id="close-drawer" type="button" aria-label="Close details">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-avatar" id="drawer-avatar"></div>
+      <h2 id="drawer-title"></h2>
+      <p class="drawer-description" id="drawer-description"></p>
+      <div class="drawer-badges" id="drawer-badges"></div>
+      <dl class="drawer-meta" id="drawer-meta"></dl>
+      <div class="drawer-actions" id="drawer-actions"></div>
+      <p class="drawer-type-note" id="drawer-type-note"></p>
+    </div>
+  </aside>
+
+  <!-- Add tool helper modal -->
+  <div class="backdrop" id="add-backdrop" hidden></div>
+  <div class="modal" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-title" hidden>
+    <div class="modal-top">
+      <div>
+        <p class="drawer-eyebrow">60-SECOND GUIDE</p>
+        <h2 id="add-title">Add a tool</h2>
+      </div>
+      <button class="icon-btn" id="close-add" type="button" aria-label="Close add tool guide">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-intro">Fill this in, copy the generated entry, paste it into <code>data/tools.json</code>, and push to GitHub. That's the whole process.</p>
+      <div class="form-grid">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" placeholder="My Cool Tool"></div>
+        <div class="field"><label for="f-id">ID (unique slug)</label><input id="f-id" type="text" placeholder="my-cool-tool"></div>
+        <div class="field"><label for="f-category">Category</label><input id="f-category" type="text" placeholder="Utilities" value="Utilities"></div>
+        <div class="field"><label for="f-icon">Icon (emoji)</label><input id="f-icon" type="text" placeholder="🛠️" value="🛠️"></div>
+        <div class="field field-full"><label for="f-description">Description</label><input id="f-description" type="text" placeholder="What does it do?"></div>
+        <div class="field"><label for="f-tags">Tags (comma separated)</label><input id="f-tags" type="text" placeholder="fast, converter, math"></div>
+        <div class="field"><label for="f-type">Launch type</label>
+          <select id="f-type"><option value="hosted">Hosted (in tools/ folder)</option><option value="external">External URL</option><option value="repo">GitHub repo</option><option value="wip">In progress</option></select>
+        </div>
+        <div class="field field-full"><label for="f-url">URL / Path</label><input id="f-url" type="text" placeholder="./tools/my-cool-tool/ or https://…"></div>
+        <div class="field field-full"><label for="f-repo">Source repo (optional)</label><input id="f-repo" type="url" placeholder="https://github.com/TechTroyAi/…"></div>
+      </div>
+      <div class="generator-output">
+        <div class="output-head">
+          <span id="output-label">Paste into <code>data/tools.json</code></span>
+          <button class="btn btn-secondary btn-xs" id="copy-json" type="button">Copy JSON</button>
+        </div>
+        <pre><code id="json-preview"></code></pre>
+        <p class="folder-hint" id="folder-hint"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>
