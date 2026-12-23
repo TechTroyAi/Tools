@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus Timer — Tools Hub</title>
+  <style>
+    :root { --bg:#0a0c14; --surface:#111522; --border:rgba(255,255,255,.1); --text:#eef1fb; --muted:#96a0ba; --accent:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--text); font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .wrap { width:min(460px,100%); padding:28px 20px 60px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:36px; }
+    .back { color:var(--muted); text-decoration:none; font-size:.86rem; padding:8px 13px; border:1px solid var(--border); border-radius:9px; background:var(--surface); }
+    .back:hover { color:var(--text); border-color:var(--accent); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:32px 26px; text-align:center; }
+    h1 { margin:0 0 4px; font-size:1.5rem; letter-spacing:-.025em; }
+    .sub { color:var(--muted); margin:0 0 24px; font-size:.86rem; }
+    .modes { display:flex; gap:8px; justify-content:center; margin-bottom:28px; }
+    .mode { padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--muted); font:inherit; font-size:.8rem; font-weight:600; cursor:pointer; }
+    .mode.active { background:color-mix(in srgb,var(--accent) 18%,transparent); border-color:var(--accent); color:var(--text); }
+    .ring { width:220px; height:220px; margin:0 auto 28px; border-radius:50%; display:grid; place-items:center; position:relative; background:conic-gradient(var(--accent) 0deg, rgba(255,255,255,.08) 0deg); }
+    .ring-inner { width:194px; height:194px; border-radius:50%; background:var(--surface); display:grid; place-items:center; }
+    .time { font:700 3.4rem/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:-.05em; }
+    .phase { color:var(--muted); font-size:.78rem; margin-top:8px; letter-spacing:.08em; text-transform:uppercase; }
+    .actions { display:flex; gap:10px; justify-content:center; }
+    button.main { padding:12px 28px; border-radius:11px; border:0; background:var(--accent); color:#061a12; font:inherit; font-weight:700; cursor:pointer; }
+    button.reset { padding:12px 16px; border-radius:11px; border:1px solid var(--border); background:transparent; color:var(--muted); font:inherit; cursor:pointer; }
+    button:hover { filter:brightness(1.1); }
+    .sessions { margin-top:22px; color:var(--muted); font-size:.8rem; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="../../index.html">← All tools</a>
+      <span style="color:var(--muted);font-size:.78rem;font-family:monospace">SAMPLE HOSTED TOOL</span>
+    </div>
+    <div class="card">
+      <h1>⏱️ Focus Timer</h1>
+      <p class="sub">Work in focused sprints, then take a real break.</p>
+      <div class="modes">
+        <button class="mode active" data-min="25" type="button">Focus 25m</button>
+        <button class="mode" data-min="5" type="button">Short 5m</button>
+        <button class="mode" data-min="15" type="button">Long 15m</button>
+      </div>
+      <div class="ring" id="ring"><div class="ring-inner"><div><div class="time" id="time">25:00</div><div class="phase" id="phase">Ready</div></div></div></div>
+      <div class="actions"><button class="main" id="toggle" type="button">Start</button><button class="reset" id="reset" type="button">Reset</button></div>
+      <p class="sessions" id="sessions">0 sessions completed</p>
+    </div>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const durations = { focus: 25*60, short: 5*60, long: 15*60 };
+    let mode = 'focus', remaining = durations.focus, running = false, interval = null, sessions = 0;
+    function fmt(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+    function render() {
+      $('time').textContent = fmt(remaining);
+      const pct = 1 - remaining / durations[mode];
+      $('ring').style.background = 'conic-gradient(var(--accent) ' + (pct*360) + 'deg, rgba(255,255,255,.08) 0deg)';
+      $('phase').textContent = running ? (mode === 'focus' ? 'Focusing' : 'On break') : (remaining === durations[mode] ? 'Ready' : 'Paused');
+      $('toggle').textContent = running ? 'Pause' : 'Start';
+      $('sessions').textContent = sessions + (sessions === 1 ? ' session' : ' sessions') + ' completed';
+    }
+    function beep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = 660; gain.gain.setValueAtTime(.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .5);
+        osc.start(); osc.stop(ctx.currentTime + .5);
+      } catch (_) {}
+    }
+    function stop() { running = false; clearInterval(interval); interval = null; }
+    function tick() {
+      remaining--;
+      if (remaining <= 0) {
+        stop(); beep();
+        if (mode === 'focus') { sessions++; mode = 'short'; }
+        else mode = 'focus';
+        remaining = durations[mode];
+      }
+      render();
+    }
+    $('toggle').addEventListener('click', () => {
+      if (running) stop();
+      else { running = true; interval = setInterval(tick, 1000); }
+      render();
+    });
+    $('reset').addEventListener('click', () => { stop(); remaining = durations[mode]; render(); });
+    document.querySelectorAll('.mode').forEach((btn) => btn.addEventListener('click', () => {
+      stop();
+      mode = btn.dataset.min === '25' ? 'focus' : btn.dataset.min === '5' ? 'short' : 'long';
+      remaining = durations[mode];
+      document.querySelectorAll('.mode').forEach((b) => b.classList.toggle('active', b === btn));
+      render();
+    }));
+    document.title = 'Focus Timer — Tools Hub';
+    render();
+  </script>
+</body>
+</html>

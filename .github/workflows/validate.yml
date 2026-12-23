@@ -1,0 +1,23 @@
+name: Validate catalog
+
+on:
+  push:
+    paths:
+      - 'data/tools.json'
+      - 'tools/**'
+      - 'scripts/validate-tools.mjs'
+  pull_request:
+    paths:
+      - 'data/tools.json'
+      - 'tools/**'
+      - 'scripts/validate-tools.mjs'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/validate-tools.mjs

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "color-palette",
+    "name": "Color Palette Studio",
+    "description": "Build color palettes, copy hex codes in one click, and check contrast ratios.",
+    "category": "Design",
+    "tags": ["color", "palette", "contrast", "design"],
+    "icon": "🎨",
+    "accent": "#7c6cff",
+    "type": "hosted",
+    "url": "./tools/color-palette/",
+    "added": "2026-12-23",
+    "featured": true,
+    "example": true
+  },
+  {
+    "id": "json-formatter",
+    "name": "JSON Formatter",
+    "description": "Paste messy JSON to pretty-print, minify, validate, or copy it instantly.",
+    "category": "Developer",
+    "tags": ["json", "format", "validator", "utility"],
+    "icon": "{ }",
+    "accent": "#22d3ee",
+    "type": "hosted",
+    "url": "./tools/json-formatter/",
+    "added": "2026-12-23",
+    "featured": true,
+    "example": true
+  },
+  {
+    "id": "pomodoro",
+    "name": "Focus Timer",
+    "description": "A distraction-free Pomodoro timer with work and break sessions.",
+    "category": "Productivity",
+    "tags": ["timer", "focus", "pomodoro", "work"],
+    "icon": "⏱️",
+    "accent": "#34d399",
+    "type": "hosted",
+    "url": "./tools/pomodoro/",
+    "added": "2026-12-23",
+    "featured": true,
+    "example": true
+  },
+  {
+    "id": "external-example",
+    "name": "My External App",
+    "description": "Example of a tool hosted elsewhere — opens its URL directly, no files needed.",
+    "category": "Utilities",
+    "tags": ["external", "link", "example"],
+    "icon": "🔗",
+    "accent": "#fbbf24",
+    "type": "external",
+    "url": "https://example.com",
+    "added": "2026-12-22",
+    "example": true
+  },
+  {
+    "id": "repo-example",
+    "name": "My CLI Project",
+    "description": "Example of a script or CLI tool — the Open button takes you straight to its repository.",
+    "category": "Developer",
+    "tags": ["cli", "source", "github", "example"],
+    "icon": "⌘",
+    "accent": "#f472b6",
+    "type": "repo",
+    "url": "https://github.com/TechTroyAi/Tools",
+    "repo": "https://github.com/TechTroyAi/Tools",
+    "added": "2026-12-21",
+    "example": true
+  },
+  {
+    "id": "wip-example",
+    "name": "Next Big Idea",
+    "description": "Example of a work-in-progress entry — shows an 'In progress' state until you add a URL.",
+    "category": "Productivity",
+    "tags": ["wip", "planned", "example"],
+    "icon": "🚧",
+    "accent": "#60a5fa",
+    "type": "wip",
+    "added": "2026-12-20",
+    "example": true
+  }
+]

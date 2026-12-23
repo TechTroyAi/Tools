@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  STARTER TEMPLATE FOR A NEW HOSTED TOOL
+  1. Copy this folder to tools/your-tool-id/
+  2. Replace the title, icon, and app content below (plain HTML/CSS/JS — no build step)
+  3. Add an entry to data/tools.json with:
+       "type": "hosted", "url": "./tools/your-tool-id/"
+  4. Push to main → live on GitHub Pages
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tool — Tools Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c6cff'/%3E%3C/svg%3E">
+  <style>
+    :root { --bg:#0a0c14; --surface:#111522; --border:rgba(255,255,255,.1); --text:#eef1fb; --muted:#96a0ba; --accent:#7c6cff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .wrap { max-width:860px; margin:0 auto; padding:28px 20px 60px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:32px; }
+    .back { color:var(--muted); text-decoration:none; font-size:.86rem; padding:8px 13px; border:1px solid var(--border); border-radius:9px; background:var(--surface); }
+    .back:hover { color:var(--text); border-color:var(--accent); }
+    h1 { margin:0 0 8px; font-size:2rem; letter-spacing:-.03em; }
+    .sub { color:var(--muted); margin:0 0 28px; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="../../index.html">← All tools</a>
+      <span style="color:var(--muted);font-size:.78rem;font-family:monospace">TOOLS HUB</span>
+    </div>
+    <h1>🛠️ New Tool</h1>
+    <p class="sub">Replace this with your tool. Everything here is static — no server, no install, no build.</p>
+    <div class="panel">
+      <!-- Your tool UI goes here -->
+      <p style="margin:0;color:var(--muted)">Start building…</p>
+    </div>
+  </div>
+</body>
+</html>
