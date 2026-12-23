@@ -1,5 +1,18 @@
 [
   {
+    "id": "first-tool",
+    "name": "My First Tool",
+    "description": "Your first tool package — currently linked to its zip archive until the files are hosted here.",
+    "category": "Utilities",
+    "tags": ["first", "project", "zip"],
+    "icon": "🚀",
+    "accent": "#7c6cff",
+    "type": "external",
+    "url": "https://files.catbox.moe/e9t1tm.zip",
+    "added": "2026-12-23",
+    "featured": true
+  },
+  {
     "id": "color-palette",
     "name": "Color Palette Studio",
     "description": "Build color palettes, copy hex codes in one click, and check contrast ratios.",
